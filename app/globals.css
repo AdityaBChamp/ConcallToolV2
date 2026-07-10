@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens (validated data-viz palette, financial diverging) ---------- */
+:root {
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --surface-2: #fbfbfa;
+  --border: rgba(11, 11, 11, 0.09);
+  --border-strong: #e6e5e1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #8a8884;
+
+  --accent: #2a78d6;
+  --accent-ink: #1c5cab;
+  --accent-tint: #eaf2fd;
+
+  --good: #0ca30c;
+  --good-strong: #006300;
+  --good-tint: #e7f6e7;
+  --bad: #d03b3b;
+  --bad-strong: #b01c1c;
+  --bad-tint: #fbe9e9;
+
+  --grid: #e7e6e0;
+}
+
+.dark {
+  --bg: #0a0a0b;
+  --surface: #161618;
+  --surface-2: #1c1c1f;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: #2c2c2a;
+  --ink: #f5f5f6;
+  --ink-2: #c3c2b7;
+  --muted: #8a8a86;
+
+  --accent: #4a90e8;
+  --accent-ink: #86b6ef;
+  --accent-tint: rgba(74, 144, 232, 0.14);
+
+  --good: #22c55e;
+  --good-strong: #4ade80;
+  --good-tint: rgba(34, 197, 94, 0.14);
+  --bad: #f26d6d;
+  --bad-strong: #fca5a5;
+  --bad-tint: rgba(242, 109, 109, 0.14);
+
+  --grid: #26262a;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle grid background for hero areas */
+.hero-grid {
+  background-image: radial-gradient(circle at 1px 1px, var(--grid) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Refined scrollbar */
+.pcd-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.pcd-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+  border: 2px solid var(--surface);
+}
+.pcd-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border bg-surface shadow-card;
+    border-color: var(--border);
+  }
+  .btn {
+    @apply inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold text-ink-2 transition;
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+  .btn:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-accent:hover {
+    filter: brightness(1.05);
+    background: var(--accent);
+    color: #fff;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+  .field {
+    @apply rounded-lg border px-2.5 py-1.5 text-xs text-ink outline-none transition;
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+  .field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-tint);
+  }
+}
